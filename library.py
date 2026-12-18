@@ -23,7 +23,7 @@ def get_entropy_and_surprisal(text, actual_next_word, model, tokenizer, code):
     #calculate surprisal
     combined_surprisal = -torch.log(probs[next_word_token_ids[0]])
     if num_tokens > 1:
-        text_and_partial_next_word = text + ' '
+        text_and_partial_next_word = text
         for i in range(num_tokens-1):
             partial_next_word = tokenizer.decode(next_word_token_ids[i])
             text_and_partial_next_word += partial_next_word
